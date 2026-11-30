@@ -10,6 +10,7 @@ public class myplayer : MonoBehaviour
     private bool invulnerable = false;
     private bool flash = false;
     private bool canShoot = true;
+    private bool dead = false;
     private int flashes = 1;
 
     public float speed = 3;
@@ -62,15 +63,17 @@ public class myplayer : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Animation();
-        Jump();
-        Movement();
-        Attack("punch", punch);
-        Attack("kick", kick);
-        Shoot();
-        Flash();
-        Invincibility();
-
+        if (!dead)
+        {
+            Animation();
+            Jump();
+            Movement();
+            Attack("punch", punch);
+            Attack("kick", kick);
+            Shoot();
+            Flash();
+            Invincibility();
+        }
     }
 
     private void ToggleFlash()
@@ -203,6 +206,10 @@ public class myplayer : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        if (dead)
+        {
+            return;
+        }
         if (collision == fist || collision == foot)
         {
             Debug.Log("collided with self");
@@ -224,8 +231,18 @@ public class myplayer : MonoBehaviour
                     animator.SetBool("hit01", true);
                 }
 
-                invulnerable = true;
-                ToggleFlash();
+                if (health > 0)
+                {
+                    invulnerable = true;
+                    ToggleFlash();
+                }
+                else
+                {
+                    dead = true;
+                    animator.SetBool("hit01", false);
+                    animator.SetBool("hit02", false);
+                    animator.SetBool("dead", true);
+                }
             }
         }
     }
@@ -277,5 +294,13 @@ public class myplayer : MonoBehaviour
             }
         }
 
+    }
+
+    public void StopAllAnimations()
+    {
+        animator.SetBool("dead", false);
+        animator.SetBool("gameover", true);
+        //animator.StopPlayback();
+        animator.enabled = false;
     }
 }
