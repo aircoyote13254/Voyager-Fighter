@@ -295,12 +295,4 @@ public class myplayer : MonoBehaviour
         }
 
     }
-
-    public void StopAllAnimations()
-    {
-        animator.SetBool("dead", false);
-        animator.SetBool("gameover", true);
-        //animator.StopPlayback();
-        animator.enabled = false;
-    }
 }
