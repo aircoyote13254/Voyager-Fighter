@@ -104,6 +104,7 @@ public class myplayer : MonoBehaviour
         else
         {
             animator.SetBool("jumping",true);
+            Attack("kick", kick);
         }  
     }
 

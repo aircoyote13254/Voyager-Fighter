@@ -9,6 +9,10 @@ public class Projectile : MonoBehaviour
 
     void Start()
     {
+        if (Dir.x < 0)
+        {
+            transform.localScale *= -1;
+        }
     }
 
     void Update()
