@@ -1,5 +1,6 @@
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class myplayer : MonoBehaviour
 {
@@ -31,6 +32,7 @@ public class myplayer : MonoBehaviour
     public KeyCode moveBackwardKey = KeyCode.A;
     public KeyCode jumpKey = KeyCode.W;
     public KeyCode shootKey = KeyCode.S;
+    public KeyCode restartKey = KeyCode.R;
 
     public Collider2D fist;
     public Collider2D foot;
@@ -63,7 +65,7 @@ public class myplayer : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!dead)
+        if (!dead && !GameManager.Instance.GameOver)
         {
             Animation();
             Jump();
@@ -73,6 +75,11 @@ public class myplayer : MonoBehaviour
             Shoot();
             Flash();
             Invincibility();
+        }
+        else if (Input.GetKey(restartKey))
+        {
+            GameManager.Instance.GameOver = false;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
     }
 
@@ -239,6 +246,7 @@ public class myplayer : MonoBehaviour
                 else
                 {
                     dead = true;
+                    GameManager.Instance.GameOver = true;
                     animator.SetBool("hit01", false);
                     animator.SetBool("hit02", false);
                     animator.SetBool("dead", true);
@@ -293,6 +301,5 @@ public class myplayer : MonoBehaviour
                 ToggleFlash();
             }
         }
-
     }
 }
