@@ -23,6 +23,10 @@ public class myplayer : MonoBehaviour
     public float flashTime;
     public float shootDelay = 1f;
 
+    [Header("Ints")]
+
+    public int playerNumber = 0;
+
     Rigidbody2D body;
     Animator animator;
     Collider2D bodyCollider;
@@ -88,6 +92,7 @@ public class myplayer : MonoBehaviour
         {
             GameManager.Instance.GameOver = false;
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            GameManager.Instance.GamePaused = true;
         }
         if (Input.GetKeyDown(pauseKey))
         {
@@ -266,6 +271,7 @@ public class myplayer : MonoBehaviour
                 else
                 {
                     dead = true;
+                    uiCanvas.winScreen(playerNumber);
                     GameManager.Instance.GameOver = true;
                     animator.SetBool("hit01", false);
                     animator.SetBool("hit02", false);

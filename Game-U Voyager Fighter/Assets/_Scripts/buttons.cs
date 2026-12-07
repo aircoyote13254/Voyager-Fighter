@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.Analytics;
 
@@ -27,10 +28,28 @@ public class buttons : MonoBehaviour
     {
         Application.Quit();
     }
+
     public void pauseButton()
     {
         GameManager.Instance.GamePaused = true;
         startMenu.SetActive(true);
         Time.timeScale = 0;
     }
-}   
+
+    public GameObject WinScreen;
+    public TextMeshProUGUI winText;
+
+    public void winScreen(int player)
+    {
+        if (player == 1)
+        {
+            WinScreen.SetActive(true);
+            winText.text = ("PLAYER 2 WINS");
+        }
+        else
+        {
+            WinScreen.SetActive(true);
+            winText.text = ("PLAYER 1 WINS");
+        }
+    }
+}
