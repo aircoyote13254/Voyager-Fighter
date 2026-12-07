@@ -14,6 +14,8 @@ public class myplayer : MonoBehaviour
     private bool dead = false;
     private int flashes = 1;
 
+    [Header("Floats")]
+
     public float speed = 3;
     public float jumpForce = 500f;
     public float health = 100f;
@@ -26,6 +28,8 @@ public class myplayer : MonoBehaviour
     Collider2D bodyCollider;
     Collider2D footCollider;
 
+    [Header("KeyCodes")]
+
     public KeyCode punch = KeyCode.E;
     public KeyCode kick = KeyCode.Q;
     public KeyCode moveForwardKey = KeyCode.D;
@@ -33,12 +37,16 @@ public class myplayer : MonoBehaviour
     public KeyCode jumpKey = KeyCode.W;
     public KeyCode shootKey = KeyCode.S;
     public KeyCode restartKey = KeyCode.R;
+    public KeyCode pauseKey = KeyCode.Escape;
+
+    [Header("Player Properties")]
 
     public Collider2D fist;
     public Collider2D foot;
     public Material defaultMaterial;
     public Material flashMaterial;
     public Projectile projectilePrefab;
+    public buttons uiCanvas;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -65,7 +73,7 @@ public class myplayer : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!dead && !GameManager.Instance.GameOver)
+        if (!dead && !GameManager.Instance.GameOver && !GameManager.Instance.GamePaused)
         {
             Animation();
             Jump();
@@ -80,6 +88,18 @@ public class myplayer : MonoBehaviour
         {
             GameManager.Instance.GameOver = false;
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
+        if (Input.GetKeyDown(pauseKey))
+        {
+            Debug.Log("esc");
+            if (GameManager.Instance.GamePaused)
+            {
+                uiCanvas.playButton();
+            }
+            else
+            {
+                uiCanvas.pauseButton();
+            }
         }
     }
 

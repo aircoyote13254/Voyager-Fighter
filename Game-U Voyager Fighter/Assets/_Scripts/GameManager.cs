@@ -9,4 +9,5 @@
     private GameManager(){ }
 
     public bool GameOver = false;
+    public bool GamePaused = true;
 }
